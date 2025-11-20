@@ -161,10 +161,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
           const data = await response.json();
 
-          if (data.success) {
+          if (data.status == "success") {
+            console.log("Code: " + data.code);
             actualProfile.PSWD = newPassword;
-            document.getElementById("messageSuccessPassword").innerHTML =
-              "Password correctly changed";
+            document.getElementById("messageSuccessPassword").innerHTML = data.message;
             if (["CARD_NO"] in profile) {
               console.log("IS A USER");
               localStorage.setItem("actualUser", JSON.stringify(actualProfile));
@@ -181,10 +181,9 @@ document.addEventListener("DOMContentLoaded", async () => {
               document.getElementById("changePasswordForm").reset(); // clean all the fields
             }, 3000);
           } else {
-            document.getElementById("messageSuccessPassword").innerHTML =
-              data.error;
-            document.getElementById("messageSuccessPassword").style.color =
-              "red";
+            console.log("Code: " + data.code);
+            document.getElementById("messageSuccessPassword").innerHTML = data.message;
+            document.getElementById("messageSuccessPassword").style.color = "red";
           }
         } catch (error) {
           //DEBUG console.log(error);
@@ -321,9 +320,10 @@ async function modifyUser() {
       const data = await response.json();
       //DEBUG console.log(data);
 
-      if (data.success) {
+      if (data.status == "success") {
         document.getElementById("message").innerHTML = data.message;
         document.getElementById("message").style.color = "green";
+        console.log("Code: " + data.code);
 
         actualProfile.NAME_ = name;
         actualProfile.SURNAME = surname;
@@ -346,6 +346,7 @@ async function modifyUser() {
       } else {
         document.getElementById("message").innerHTML = data.error;
         document.getElementById("message").style.color = "red";
+        console.log("Code: " + data.code);
       }
     } catch (error) {
       //DEBUG console.log(error);

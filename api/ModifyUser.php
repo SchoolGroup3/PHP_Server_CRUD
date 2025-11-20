@@ -23,8 +23,12 @@ $controller = new controller();
 $modify = $controller->modifyUser($email, $username, $telephone, $name, $surname, $gender, $card_no, $profile_code);
 
 if ($modify) {
-    echo json_encode(['success' => true, 'message' => 'User modified correctly']);
+    echo json_encode(["status" => "success",
+  "code" => 200,
+  "message" => "User modified correctly"]);
 } else {
-    echo json_encode(['success' => false, 'error' => 'Error modifying the user']);
+    echo json_encode(["status" => "error",
+  "code" => 400,
+  "message" => "Error modifying the user "]);
 }
 ?>
